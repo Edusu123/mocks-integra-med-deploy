@@ -18,6 +18,7 @@ import {
   BanknoteArrowUp,
   CalendarClock,
   CircleX,
+  CloudAlert,
   CloudCheck,
   Loader,
   MoreHorizontal,
@@ -158,15 +159,17 @@ export const columns: ColumnDef<Import>[] = [
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuLabel>Actions</DropdownMenuLabel>
+            {/* <DropdownMenuLabel>Actions</DropdownMenuLabel> */}
             <DropdownMenuItem
-              onClick={() => navigator.clipboard.writeText(payment.id)}
+              disabled={payment.errorAmount == 0}
+              // onClick={() => navigator.clipboard.writeText(payment.id)}
             >
-              Copy payment ID
+              <CloudAlert className="w-4 h-4 text-red-600" />
+              Erros
             </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem>View customer</DropdownMenuItem>
-            <DropdownMenuItem>View payment details</DropdownMenuItem>
+            {/* <DropdownMenuSeparator /> */}
+            {/* <DropdownMenuItem>View customer</DropdownMenuItem>
+            <DropdownMenuItem>View payment details</DropdownMenuItem> */}
           </DropdownMenuContent>
         </DropdownMenu>
       );
