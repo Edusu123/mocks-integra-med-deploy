@@ -6,10 +6,13 @@ import {
 } from "@/components/ui/accordion";
 import { DataTableDemo } from "@/components/data-table-demo";
 import {
+  Braces,
   Calendar,
   CircleX,
   LaptopMinimalCheck,
   Loader,
+  RefreshCcw,
+  Sun,
   Timer,
   TriangleAlert,
 } from "lucide-react";
@@ -25,6 +28,8 @@ import {
   PaginationEllipsis,
   PaginationNext,
 } from "@/components/ui/pagination";
+import Image from "next/image";
+import { Button } from "@/components/ui/button";
 
 const page = () => {
   const renderStatusSwitch = (param: Process) => {
@@ -58,32 +63,46 @@ const page = () => {
 
   return (
     <div className="bg-white w-full rounded-t-xl pt-10 px-10 h-full flex flex-col items-start min-h-screen">
-      <h1 className="scroll-m-20 text-center text-4xl font-extrabold tracking-tight text-balance">
-        Amplimed
-      </h1>
+      <div className="flex flex-row justify-between w-full">
+        <h1 className="scroll-m-20 text-center text-4xl font-extrabold tracking-tight text-balance">
+          Amplimed
+        </h1>
+
+        <div className="flex flex-row items-center gap-2">
+          <Button variant="outline">
+            <Braces className="h-4 w-4" />
+            Informar token
+          </Button>
+
+          <Button variant="default">
+            <RefreshCcw className="h-4 w-4" />
+            Atualizar
+          </Button>
+
+          <Button variant="ghost">
+            <Sun className="h-4 w-4" />
+          </Button>
+        </div>
+      </div>
 
       <div className="mt-10 w-full">
-        {data
-          .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
-          .map((process) => (
-            <Accordion
-              key={process.id}
-              type="single"
-              collapsible
-              className="w-full"
-              defaultValue="item-1"
-            >
-              <AccordionItem value="item-1">
+        <Accordion type="single" collapsible className="w-full">
+          {data
+            .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
+            .map((process, index) => (
+              <AccordionItem key={index} value={`item-${index}`}>
                 <AccordionTrigger className="border-b-4 rounded-2xl px-4">
                   <div className="flex flex-row items-center justify-between w-full ">
                     <h2 className="scroll-m-20 text-center text-xl font-extrabold tracking-tight text-balance">
                       Amplimed #{process.id.toString().padStart(2, "0")}
                     </h2>
+
                     <div className="flex flex-row gap-2 items-center">
                       <Calendar className="h-4 w-4" />{" "}
                       {process.createdAt.toLocaleString()}
                     </div>
-                    <div className="flex flex-row gap-2 items-center">
+
+                    <div className="flex flex-row gap-2 items-center w-20">
                       <Timer className="h-4 w-4" />
                       {formatMinutesSeconds(
                         process.imports.reduce(
@@ -92,6 +111,7 @@ const page = () => {
                         )
                       )}
                     </div>
+
                     <div className="flex flex-row gap-2 items-center">
                       {renderStatusSwitch(process)}
                     </div>
@@ -101,8 +121,8 @@ const page = () => {
                   <DataTableDemo data={process.imports} />
                 </AccordionContent>
               </AccordionItem>
-            </Accordion>
-          ))}
+            ))}
+        </Accordion>
       </div>
       <Pagination className="mt-10 w-full">
         <PaginationContent>

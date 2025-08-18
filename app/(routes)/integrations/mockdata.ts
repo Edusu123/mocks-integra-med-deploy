@@ -9,7 +9,7 @@ function addRandomSeconds(base: Date): Date {
 
 // Helper to add or subtract up to 10 seconds from a base duration
 function randomizeDuration(base: number): number {
-  return base + Math.floor(Math.random() * 21) - 10;
+  return Math.ceil(base + Math.floor(Math.random() * 21) - 10);
 }
 
 export const data: Process[] = [
